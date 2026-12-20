@@ -1,1 +1,21 @@
 # la-empresa-hq
+
+Sede portable de La Empresa. Aquí viven las reglas, el rumbo y los protocolos, en texto simple.
+
+## Qué hay aquí
+
+- `POLITICA.md`: carriles y reglas fijas.
+- `FARO.md`: rumbo, pisos con su nivel y criterios para pasar a la Etapa 2 (VPS).
+- `ALARMAS.md`: qué dispara amarillo o rojo y quién responde.
+- `PROTOCOLO_DUET.md`: cómo entran las novedades de afuera y el Escaneo de los lunes.
+- `plantilla-oficina/`: lo mínimo para abrir una oficina nueva con las mismas reglas.
+
+## Qué NO entra aquí, nunca
+
+- Contraseñas, llaves, tokens, archivos `.env` ni archivos de credenciales.
+- Datos personales ni finanzas personales.
+- Código de la Fábrica ni de MIDAX402. Cada uno tiene su propio repositorio.
+
+## Fuente de verdad
+
+El estado del día vive en Google Drive: carpeta `00_MAPAS_MAESTROS` (TABLERO_MAESTRO_EMPRESA y MAPA_MAESTRO_LA_EMPRESA) y carpeta `BANDEJA`. Este repositorio guarda las reglas, no el estado. Si algo de aquí choca con la palabra de Ikar, manda Ikar y se corrige este texto.
