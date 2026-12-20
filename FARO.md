@@ -1,12 +1,12 @@
 # FARO: rumbo, pisos y etapas
 
-Versión del 20-dic-2026. El rumbo y la escala de niveles son **propuesta de Oden y esperan la firma de Ikar**.
+Versión del 20-dic-2026. Rumbo y escala de niveles aprobados por Ikar el 20-dic-2026, 2:04 PM (Chicago).
 
-## 1. Rumbo (propuesta)
+## 1. Rumbo
 
 Que cada piso suba de nivel, uno por uno, hasta sostenerse solo, con Ikar firmando cada paso y sin retrabajo.
 
-## 2. Escala de niveles (propuesta)
+## 2. Escala de niveles
 
 | Nivel | Nombre | Qué significa |
 | --- | --- | --- |
