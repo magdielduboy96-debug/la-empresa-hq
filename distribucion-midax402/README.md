@@ -6,7 +6,7 @@ Armado el 21-dic-2026 (madrugada, Chicago) a pedido de Ikar. **Nada de esto se p
 
 | Archivo | Qué es |
 |---|---|
-| `01_ficha-mcp-v1.0.1.md` | server.json v1.0.1 para el registro oficial de MCP + cómo se publica |
+| `01_ficha-mcp-v1.2.0.md` | server.json v1.2.0 para el registro oficial de MCP + cómo se publica |
 | `02_jentic-reindex.md` | Pedido corto (inglés) para que Jentic vuelva a leer openapi.json y quite el "challenge-check $1.00" |
 | `03_pr-x402-third-party-extensions.md` | Línea exacta + descripción del PR para entrar en la lista oficial de la Fundación x402 |
 | `04_textos-comunidad.md` | Show HN, respuesta para la comunidad x402, post para la comunidad MCP, mensaje de 5 líneas |
@@ -21,7 +21,7 @@ Armado el 21-dic-2026 (madrugada, Chicago) a pedido de Ikar. **Nada de esto se p
 ## Orden de ejecución (20 minutos)
 
 1. **(2 min) Mirar que todo esté vivo.** En el navegador abre `https://midax402.com/openapi.json` y busca (Ctrl+F) `challenge-check`: no debe aparecer. Abre `https://midax402.com/faq`: debe cargar. Si algo falla, para aquí.
-2. **(6 min) Ficha MCP v1.0.1.** Dónde: tu terminal, en una carpeta vacía. Qué se pega: el `server.json` de `01_…`, sección 2. Luego `mcp-publisher login http …` con la llave privada de julio y `mcp-publisher publish`. Comprueba con el `curl` del paso 5 de ese archivo. Si no tienes la llave, salta este paso y pásaselo a Igor.
+2. **(6 min) Ficha MCP v1.2.0.** Dónde: tu terminal, en una carpeta vacía. Qué se pega: el `server.json` de `01_…`, sección 2. Luego `mcp-publisher login http …` con la llave privada de julio y `mcp-publisher publish`. Comprueba con el `curl` del paso 5 de ese archivo. Si no tienes la llave, salta este paso y pásaselo a Igor.
 3. **(3 min) Jentic.** Dónde: `https://github.com/jentic/jentic-public-apis/issues` → New issue (o `https://jentic.com/contact`). Qué se pega: título y cuerpo de `02_…`, sección 3.
 4. **(5 min) PR a la Fundación x402.** Dónde: `https://github.com/x402-foundation/x402/blob/main/docs/dev-tools/third-party-extensions.md` → lápiz "Edit" (GitHub crea el fork y la rama). Qué se pega: la fila de `03_…`, sección 3, **al final** de la tabla "Third-party utilities". Título y descripción del PR: secciones 2 y 4.
 5. **(4 min) Show HN.** Dónde: `https://news.ycombinator.com/submit`. Qué se pega: título + URL `https://midax402.com`; después, el primer comentario de `04_…`, sección A. Quédate cerca la primera hora para contestar preguntas.

@@ -101,7 +101,7 @@ Pasada adversarial del 21-dic-2026 (~07:30–08:00Z). Releí yo mismo: registry.
 - /faq y /ai-info (y el enlace `[FAQ]` opcional en la fila de x402).
 - Cualquier cambio de versión de openapi.json (línea "The spec version is now X" en 02).
 - Ajustes del server.json si el 463 toca la ficha.
-- El post C (MCP) espera además a que la ficha v1.0.1 esté publicada.
+- El post C (MCP) espera además a que la ficha v1.2.0 esté publicada.
 
 ### Bloqueos que Ikar debe resolver antes de publicar
 

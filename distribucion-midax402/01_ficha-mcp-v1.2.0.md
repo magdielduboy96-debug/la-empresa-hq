@@ -1,6 +1,8 @@
-# 01 · Ficha MCP v1.0.1 (registro oficial de MCP)
+# 01 · Ficha MCP v1.2.0 (registro oficial de MCP)
 
-**Para qué sirve (Ikar):** hoy la ficha oficial de MIDAX en el registro de MCP dice lo de julio ("business intelligence on Base"). Esta versión 1.0.1 dice lo que el servicio es hoy: verificación de servicios x402, con veredictos firmados, en las 3 redes. Es lo primero que lee un cliente MCP que nos encuentra.
+**Versión 1.2.0:** es la versión real siguiente según Robin (dato que trajo Ikar el 21-dic-2026 a la 1:44 AM). Reemplaza a la 1.0.1 que proponía este paquete.
+
+**Para qué sirve (Ikar):** hoy la ficha oficial de MIDAX en el registro de MCP dice lo de julio ("business intelligence on Base"). Esta versión 1.2.0 dice lo que el servicio es hoy: verificación de servicios x402, con veredictos firmados, en las 3 redes. Es lo primero que lee un cliente MCP que nos encuentra.
 
 **Estado:** BORRADOR. No se publicó nada. Publicar es acto de Ikar.
 
@@ -16,7 +18,7 @@ Fuente: `https://registry.modelcontextprotocol.io/v0/servers?search=midax402`
 - remote: `streamable-http` → `https://mcp.midax402.com/mcp`
 - websiteUrl: `https://midax402.com`
 
-## 2. server.json propuesto (v1.0.1)
+## 2. server.json propuesto (v1.2.0)
 
 Formato oficial: schema `2025-12-11` (el mismo que usa la ficha actual). Reglas del schema (VERIFICADO): `name`, `description` y `version` son obligatorios; `description` y `title` tienen un máximo de 100 caracteres.
 
@@ -26,7 +28,7 @@ Formato oficial: schema `2025-12-11` (el mismo que usa la ficha actual). Reglas 
   "name": "com.midax402/mcp",
   "title": "MIDAX402",
   "description": "Independent verification for x402 services: signed, dated verdicts. USDC on Base, Algorand, Solana.",
-  "version": "1.0.1",
+  "version": "1.2.0",
   "repository": {
     "url": "https://github.com/magdielduboy96-debug/MIdax402",
     "source": "github"
@@ -79,7 +81,7 @@ Pasos (de la documentación oficial, modelcontextprotocol.io/registry):
    ```bash
    curl "https://registry.modelcontextprotocol.io/v0/servers?search=midax402"
    ```
-   Debe salir `"version": "1.0.1"` y la descripción nueva con `"isLatest": true`.
+   Debe salir `"version": "1.2.0"` y la descripción nueva con `"isLatest": true`.
 
 ## 4. Antes de publicar (prerequisitos)
 

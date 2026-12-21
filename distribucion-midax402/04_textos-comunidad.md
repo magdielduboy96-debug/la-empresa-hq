@@ -121,7 +121,7 @@ artificial activity.
 
 **Para qué sirve (Ikar):** que quien arma agentes con MCP sepa que existe un servidor MCP para chequear endpoints x402.
 **Dónde encaja mejor:** canal de "showcase" o "show and tell" de comunidades MCP (por ejemplo el subreddit r/mcp). Leer y respetar las reglas de cada canal antes de publicar.
-**Antes de publicar:** [DESPUÉS DE PUBLICAR LA FICHA v1.0.1] que el registro MCP ya diga la descripción nueva; si no, el enlace del registro contradice este post.
+**Antes de publicar:** [DESPUÉS DE PUBLICAR LA FICHA v1.2.0] que el registro MCP ya diga la descripción nueva; si no, el enlace del registro contradice este post.
 
 ```
 MCP server for checking x402 endpoints before an agent pays them

@@ -289,3 +289,5 @@ Resultado: **0 CUBIERTO, 7 PARCIAL, 3 ABIERTO.** Ningún riesgo tiene todavía u
 - `plantillas/settings.oden.json` y `plantillas/settings.oden.md`
 - `plantillas/settings.fabrica.json` y `plantillas/settings.fabrica.md`
 - `plantillas/settings.midax402.json` y `plantillas/settings.midax402.md`
+
+> Lista de 1 página para aplicar en el panel de conectores: `CHECKLIST_CONECTORES_CLAUDE.md`.
