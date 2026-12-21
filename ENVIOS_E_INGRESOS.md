@@ -5,7 +5,7 @@ Por qué existe: la auditoría 360° encontró que nadie es dueño del tramo pub
 Reglas congeladas hasta el primer pago real (Ikar, 21-dic): no se agregan columnas ni formatos nuevos a esta hoja sin su sí.
 
 ## Dónde vive
-Una sola hoja de cálculo en Drive, con una fila por clip enviado. La crea Ikar o el dueño de la caja con las columnas de abajo; esta página es el molde. Este archivo no guarda datos reales: los datos van en la hoja.
+Molde en `caja/envios_ingresos.csv` (sirve también para MIDAX402, ver `caja/README.md`). Una sola hoja de cálculo en Drive, con una fila por clip enviado. La crea Ikar o el dueño de la caja con las columnas de abajo; esta página es el molde. Este archivo no guarda datos reales: los datos van en la hoja.
 
 ## Columnas (en este orden)
 
