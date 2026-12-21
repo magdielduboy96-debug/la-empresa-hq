@@ -2,6 +2,14 @@
 
 Versión del 20-dic-2026. Custodio: Oden. Cambia solo con el sí de Ikar.
 
+## 0. Regla rectora
+
+Palabra de Ikar, 20-dic-2026, 6:50 PM (Chicago). Manda sobre todo lo demás de este archivo.
+
+> La prioridad absoluta de la empresa es cerrar, lanzar, mantener y darle vida a los circuitos de ingreso hasta que entre caja real. Ninguna infraestructura sustituye ingresos.
+
+Cómo se aplica: antes de abrir un hilo, una rutina, una herramienta o un gasto, se pregunta si acerca caja real. Si no la acerca y no protege un circuito de ingreso que ya existe, espera.
+
 ## 1. Carriles
 
 | Asiento | Carril | No toca |

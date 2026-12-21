@@ -4,7 +4,9 @@ Versión del 20-dic-2026. Rumbo y escala de niveles aprobados por Ikar el 20-dic
 
 ## 1. Rumbo
 
-Que cada piso suba de nivel, uno por uno, hasta sostenerse solo, con Ikar firmando cada paso y sin retrabajo.
+**Regla rectora (Ikar, 20-dic-2026, 6:50 PM):** la prioridad absoluta de la empresa es cerrar, lanzar, mantener y darle vida a los circuitos de ingreso hasta que entre caja real. Ninguna infraestructura sustituye ingresos.
+
+Con esa regla por delante: que cada piso suba de nivel, uno por uno, hasta sostenerse solo, con Ikar firmando cada paso y sin retrabajo.
 
 ## 2. Escala de niveles
 
@@ -29,7 +31,7 @@ El nivel de hoy, lo que falta y lo que toca viven en la pestaña **TORRE** de TA
 ## 4. Etapas de la sede
 
 - **Etapa 1 (hoy):** este repositorio de texto y la pestaña TORRE. Costo: 0 USD.
-- **Etapa 2 (VPS propio):** no se abre por gusto. Se abre solo si se cumple al menos uno de los criterios de abajo, COMPROBADO, y con el sí de Ikar.
+- **Etapa 2 (VPS propio):** es infraestructura, y ninguna infraestructura sustituye ingresos. No se abre por gusto. Se abre solo si se cumple al menos uno de los criterios de abajo, COMPROBADO, y con el sí de Ikar.
 
 ### Criterios para pasar a la Etapa 2
 

@@ -37,6 +37,6 @@ Cada lunes, Duet revisa estas 4 páginas oficiales de Anthropic y pasa un parte 
 | Registro de cambios (changelog) | https://code.claude.com/docs/en/changelog | Qué cambió esta semana en Claude Code. |
 | Modelos que se retiran y notas de versión | https://platform.claude.com/docs/en/about-claude/model-deprecations y https://platform.claude.com/docs/en/release-notes/overview | Lo que Anthropic retira y puede rompernos algo; lo nuevo de la plataforma. |
 
-Direcciones encontradas por búsqueda web el 20-dic-2026. Si una página cambia de dirección, Duet lo avisa en su parte y Oden corrige esta tabla.
+COMPROBADO el 20-dic-2026, 6:52 PM (Chicago): las 5 direcciones se abrieron una por una y cargan la página esperada, sin error ni redirección. Si una página cambia de dirección, Duet lo avisa en su parte y Oden corrige esta tabla.
 
 Cada hallazgo del escaneo lleva fuente y fecha. Es solo lectura y propuesta: no se cambia ninguna conexión, rutina ni ajuste sin el sí de Ikar.
