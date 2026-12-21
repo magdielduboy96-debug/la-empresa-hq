@@ -11,6 +11,7 @@ Sede portable de La Empresa. Aquí viven las reglas, el rumbo y los protocolos, 
 - `SENAL_Y_TRASPASO.md`: el formato único para pasar algo de un asiento a otro.
 - `LECCIONES.md`: lecciones compartidas entre todos los asientos.
 - `ADOPCION.md`: qué bloque recibe cada asiento y cómo, sin interrumpir a nadie.
+- `MEJORAS.md`: la cola viva de mejoras, espejo de la pestaña MEJORAS del tablero.
 - `plantilla-oficina/`: lo mínimo para abrir una oficina nueva con las mismas reglas.
 
 ## Qué NO entra aquí, nunca
