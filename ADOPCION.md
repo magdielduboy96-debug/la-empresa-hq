@@ -17,9 +17,10 @@ Pedido de Ikar, 20-dic-2026, 10:23 PM (Chicago).
 | --- | --- | --- | --- |
 | Lazlow (manos: Proteo) | La Fábrica | 1) Formato de señal y traspaso. 2) Lección b, bucle de aprendizaje: guardar la nota de cada clip junto al campo "vistas reales", para comparar cuando se publique. 3) Lección a: revisar si los fallos repetidos del ciclo se pueden volver chequeos automáticos. | Al cerrar su tanda actual. |
 | Igor (encargado: Robin) | MIDAX402 | 1) Formato de señal y traspaso. 2) Lección a: revisar si queda algún fallo repetido que hoy viva solo como texto y no como prueba. 3) Lección b: comparar lo que se espera vender contra las ventas reales con fuente comprobada. | Al cerrar su tanda actual. |
-| Mulato | NO CONSTA (Oden no tiene anotado su piso ni su carril) | 1) Formato de señal y traspaso. 2) Lección c: un solo traspaso antes de sumar herramientas. El resto se define cuando Ikar diga cuál es su carril. | Al cerrar su tanda actual. |
 
-Los bloques de arriba son propuesta de Oden a partir de las tres lecciones. Lo que cada piso haga con su código lo decide su encargado.
+Los bloques de arriba son propuesta de Oden a partir de las lecciones. Lo que cada piso haga con su código lo decide su encargado.
+
+**Fuera del reparto:** Mulato (con su hilo técnico, Orula) es un proyecto personal de Ikar, con carril 100 % separado de La Empresa, de la Fábrica y de MIDAX402. No usa Duet y no recibe bloques. Se nombra aquí solo como referencia de separación (Ikar, 20-dic-2026, 10:29 PM).
 
 ## Cómo se entrega
 
@@ -31,7 +32,6 @@ Un archivo por asiento en BANDEJA, con el formato de señal, y dentro el bloque 
 | --- | --- | --- |
 | Lazlow | No. Espera el cierre de su tanda. | No |
 | Igor | No. Espera el cierre de su tanda. | No |
-| Mulato | No. Falta su carril. | No |
 
 ---
 
