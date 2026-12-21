@@ -8,6 +8,9 @@ Sede portable de La Empresa. Aquí viven las reglas, el rumbo y los protocolos, 
 - `FARO.md`: rumbo, pisos con su nivel y criterios para pasar a la Etapa 2 (VPS).
 - `ALARMAS.md`: qué dispara amarillo o rojo y quién responde.
 - `PROTOCOLO_DUET.md`: cómo entran las novedades de afuera y el Escaneo de los lunes.
+- `SENAL_Y_TRASPASO.md`: el formato único para pasar algo de un asiento a otro.
+- `LECCIONES.md`: lecciones compartidas entre todos los asientos.
+- `ADOPCION.md`: qué bloque recibe cada asiento y cómo, sin interrumpir a nadie.
 - `plantilla-oficina/`: lo mínimo para abrir una oficina nueva con las mismas reglas.
 
 ## Qué NO entra aquí, nunca
