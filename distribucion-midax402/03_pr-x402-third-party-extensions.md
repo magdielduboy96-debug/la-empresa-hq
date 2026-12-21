@@ -70,6 +70,18 @@ x402 on Base, Algorand and Solana. Some routes are free, including
 Disclosure: I maintain MIDAX402.
 ```
 
+### 4b. Dato de industria en este PR (decisión 21-dic)
+
+**Recomendación: no ponerlo.** La descripción de arriba queda sin cifras de industria a propósito. Es un PR de una línea a la documentación del repo de la Fundación; las otras filas de la tabla entraron sin contexto de mercado, y una cifra que dice que la mitad de la actividad x402 es artificial, puesta en el repo de quien cuida el protocolo, puede leerse como fuera de tema o como crítica al proyecto. Eso baja las chances de que lo junten.
+
+Si aun así quieres una línea, esta es la única versión comprobada (CoinDesk, 11-mar-2026; ver FUENTES.md, "DATO DE INDUSTRIA (21-dic)"). Va justo antes de "Disclosure":
+
+```
+Context: CoinDesk (March 2026), citing Artemis, reported roughly half of observed x402 transactions as artificial activity; this utility checks the endpoint itself, not its volume. https://www.coindesk.com/markets/2026/03/11/coinbase-backed-ai-payments-protocol-wants-to-fix-micropayment-but-demand-is-just-not-there-yet
+```
+
+No usar en este PR: "165M", "$28K/day", "real volume", ni la lista de miembros de la Fundación (los mantenedores ya la conocen).
+
 ## 5. Antes de abrirlo
 
 - [DESPUÉS DEL MERGE 462/463] Si el 462 queda en producción, se puede sumar `[FAQ](https://midax402.com/faq)` a la columna Links. Hoy `/faq` no existe en vivo.

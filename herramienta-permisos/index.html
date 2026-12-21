@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Generador de permisos endurecidos para Claude Code</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #474747;
+    --line: #c4c4c4;
+    --panel: #f5f5f5;
+    --accent: #0b4fb3;
+    --accent-fg: #ffffff;
+    --focus: #b35c00;
+    --ok-bg: #dff3e4;
+    --ok-fg: #0d5226;
+    --rev-bg: #fde4cf;
+    --rev-fg: #6e2700;
+    --note-bg: #fff6d6;
+    --note-line: #8a6d00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414;
+      --fg: #ededed;
+      --muted: #c2c2c2;
+      --line: #5a5a5a;
+      --panel: #202020;
+      --accent: #9cc2ff;
+      --accent-fg: #0d1a2e;
+      --focus: #ffb366;
+      --ok-bg: #123620;
+      --ok-fg: #b6f0c6;
+      --rev-bg: #4a2200;
+      --rev-fg: #ffd3ad;
+      --note-bg: #332a00;
+      --note-line: #e8c547;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .saltar {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: var(--accent-fg); padding: .5rem 1rem;
+  }
+  .saltar:focus { left: 1rem; top: 1rem; z-index: 10; }
+  header, main, footer { max-width: 78rem; margin: 0 auto; padding: 1rem 1.25rem; }
+  h1 { font-size: 1.6rem; margin: .5rem 0; }
+  h2 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+  h3 { font-size: 1.05rem; margin: 1rem 0 .25rem; }
+  p { margin: .4rem 0; }
+  .intro { color: var(--muted); max-width: 60rem; }
+  .aviso {
+    border-left: 6px solid var(--note-line);
+    background: var(--note-bg);
+    padding: .75rem 1rem;
+    margin: 1rem 0;
+  }
+  .aviso strong { display: block; margin-bottom: .25rem; }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .rejilla > * { min-width: 0; }
+  li code, p code, label code { overflow-wrap: anywhere; }
+  @media (min-width: 62rem) {
+    .rejilla { grid-template-columns: minmax(22rem, 2fr) minmax(0, 3fr); align-items: start; }
+    .rejilla > .columna-salida { position: sticky; top: .5rem; max-height: calc(100vh - 1rem); overflow: auto; }
+  }
+  fieldset {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: .75rem 1rem 1rem;
+    margin: 0 0 1rem;
+  }
+  legend { font-weight: 700; padding: 0 .35rem; }
+  .opcion { display: flex; gap: .55rem; align-items: flex-start; margin: .45rem 0; }
+  .opcion input[type="checkbox"], .opcion input[type="radio"] {
+    width: 1.15rem; height: 1.15rem; margin-top: .2rem; flex: none; accent-color: var(--accent);
+  }
+  .opcion label { cursor: pointer; }
+  .ayuda { color: var(--muted); font-size: .92rem; }
+  .os-grupo { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .servidor { margin: .1rem 0 .6rem 1.7rem; }
+  .servidor label { display: block; font-size: .92rem; color: var(--muted); }
+  .servidor input[type="text"] {
+    width: 100%; max-width: 20rem; padding: .35rem .5rem; font: inherit;
+    color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px;
+  }
+  .acciones { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+  .boton {
+    display: inline-block; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    padding: .5rem .9rem; border-radius: 5px; border: 2px solid var(--accent);
+    background: var(--accent); color: var(--accent-fg);
+  }
+  .boton.secundario { background: transparent; color: var(--accent); }
+  pre {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: .75rem; overflow: auto; max-height: 32rem; font-size: .85rem; line-height: 1.4;
+    white-space: pre;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .resumen { font-weight: 600; }
+  ul.explica { padding-left: 1.2rem; }
+  ul.explica li { margin: .25rem 0; }
+  ol.checklist { list-style: none; padding: 0; margin: 0; }
+  ol.checklist li {
+    border: 1px solid var(--line); border-radius: 6px; padding: .6rem .8rem; margin: .5rem 0;
+  }
+  .fila-titulo { display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; justify-content: space-between; }
+  .estado {
+    font-weight: 700; font-size: .85rem; padding: .1rem .55rem; border-radius: 999px; white-space: nowrap;
+  }
+  .estado.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .estado.revisar { background: var(--rev-bg); color: var(--rev-fg); }
+  .nombre-es { color: var(--muted); font-size: .92rem; }
+  .accion-texto { margin-top: .2rem; }
+  .estado-copia { min-height: 1.5rem; color: var(--muted); }
+  footer { color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); margin-top: 2rem; }
+  footer ul { padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al formulario</a>
+<header>
+  <h1>Generador de permisos endurecidos para Claude Code</h1>
+  <p class="intro">Marca cómo es tu entorno. Al instante verás un <code>settings.json</code> con reglas
+    <code>deny</code> / <code>ask</code> / <code>allow</code> y un checklist de 10 puntos basado en el
+    OWASP Top 10 for Agentic Applications 2026 (ASI01 a ASI10).</p>
+  <div class="aviso" role="note" aria-labelledby="aviso-titulo">
+    <strong id="aviso-titulo">Aviso: esto es una guía, no una garantía.</strong>
+    <p>Lee y revisa cada regla antes de usarla, y ajústala a tu caso. Las reglas de comandos (Bash) se pueden
+      esquivar si el comando se escribe de otra forma; para un bloqueo real a nivel del sistema usa el sandbox de
+      Claude Code o un contenedor.</p>
+    <p>Esta página funciona sin internet: no envía nada, no guarda nada y no usa servicios externos.
+      Nunca escribas aquí contraseñas, llaves ni tokens; no hacen falta.</p>
+  </div>
+</header>
+
+<main id="principal">
+  <div class="rejilla">
+    <section class="columna-form" aria-labelledby="h-entorno">
+      <h2 id="h-entorno">1. Marca tu entorno</h2>
+      <form id="formulario" novalidate>
+        <fieldset>
+          <legend>Sistema operativo</legend>
+          <div class="os-grupo">
+            <div class="opcion"><input type="radio" id="os-macos" name="os" value="macos" checked><label for="os-macos">macOS</label></div>
+            <div class="opcion"><input type="radio" id="os-windows" name="os" value="windows"><label for="os-windows">Windows</label></div>
+            <div class="opcion"><input type="radio" id="os-linux" name="os" value="linux"><label for="os-linux">Linux</label></div>
+            <div class="opcion"><input type="radio" id="os-wsl" name="os" value="wsl"><label for="os-wsl">WSL (Linux dentro de Windows)</label></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tu proyecto</legend>
+          <div class="opcion"><input type="checkbox" id="git" checked><label for="git">Trabajo con repositorios git</label></div>
+          <div class="opcion"><input type="checkbox" id="secretos"><label for="secretos">Hay archivos <code>.env</code>, llaves o credenciales dentro del proyecto</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Conectores o servidores MCP que usas</legend>
+          <p class="ayuda" id="ayuda-servidor">El nombre del servidor es opcional. Búscalo con <code>/mcp</code> en Claude Code
+            (los conectores de claude.ai aparecen como <code>claude_ai_&lt;nombre&gt;</code>). Sin nombre se usan reglas genéricas
+            que cubren nombres de herramientas comunes.</p>
+
+          <div class="opcion"><input type="checkbox" id="con-correo" data-conector="correo"><label for="con-correo">Correo</label></div>
+          <div class="servidor" id="srv-correo-caja" hidden>
+            <label for="srv-correo">Nombre del servidor de correo (opcional)</label>
+            <input type="text" id="srv-correo" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="ayuda-servidor">
+          </div>
+
+          <div class="opcion"><input type="checkbox" id="con-drive" data-conector="drive"><label for="con-drive">Archivos en la nube (tipo Drive)</label></div>
+          <div class="servidor" id="srv-drive-caja" hidden>
+            <label for="srv-drive">Nombre del servidor de archivos (opcional)</label>
+            <input type="text" id="srv-drive" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="ayuda-servidor">
+          </div>
+
+          <div class="opcion"><input type="checkbox" id="con-calendario" data-conector="calendario"><label for="con-calendario">Calendario</label></div>
+          <div class="servidor" id="srv-calendario-caja" hidden>
+            <label for="srv-calendario">Nombre del servidor de calendario (opcional)</label>
+            <input type="text" id="srv-calendario" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="ayuda-servidor">
+          </div>
+
+          <div class="opcion"><input type="checkbox" id="con-despliegue" data-conector="despliegue"><label for="con-despliegue">Despliegue o hosting (tipo Render)</label></div>
+          <div class="servidor" id="srv-despliegue-caja" hidden>
+            <label for="srv-despliegue">Nombre del servidor de despliegue (opcional)</label>
+            <input type="text" id="srv-despliegue" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="ayuda-servidor">
+          </div>
+
+          <div class="opcion"><input type="checkbox" id="con-automatizacion" data-conector="automatizacion"><label for="con-automatizacion">Automatización (tipo Zapier)</label></div>
+          <div class="servidor" id="srv-automatizacion-caja" hidden>
+            <label for="srv-automatizacion">Nombre del servidor de automatización (opcional)</label>
+            <input type="text" id="srv-automatizacion" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="ayuda-servidor">
+          </div>
+
+          <div class="opcion"><input type="checkbox" id="con-redes" data-conector="redes"><label for="con-redes">Redes sociales</label></div>
+          <div class="servidor" id="srv-redes-caja" hidden>
+            <label for="srv-redes">Nombre del servidor de redes sociales (opcional)</label>
+            <input type="text" id="srv-redes" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="ayuda-servidor">
+          </div>
+
+          <div class="opcion"><input type="checkbox" id="con-otros" data-conector="otros"><label for="con-otros">Otros</label></div>
+          <div class="servidor" id="srv-otros-caja" hidden>
+            <label for="srv-otros">Nombre del otro servidor (opcional)</label>
+            <input type="text" id="srv-otros" autocomplete="off" spellcheck="false" maxlength="64" aria-describedby="ayuda-servidor">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Qué pueden ver y tocar tus agentes</legend>
+          <div class="opcion"><input type="checkbox" id="correo-acceso"><label for="correo-acceso">Mis agentes pueden leer o enviar correo</label></div>
+          <div class="opcion"><input type="checkbox" id="externo"><label for="externo">Mis agentes leen páginas web, issues o PRs escritos por personas externas</label></div>
+          <div class="opcion"><input type="checkbox" id="terceros"><label for="terceros">Uso skills, plugins o servidores MCP de terceros</label></div>
+          <div class="opcion"><input type="checkbox" id="multiagente"><label for="multiagente">Varios agentes se pasan tareas o mensajes entre sí</label></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tus cuentas</legend>
+          <div class="opcion"><input type="checkbox" id="dosfa"><label for="dosfa">Tengo 2FA (verificación en dos pasos) activado en mis cuentas</label></div>
+          <div class="opcion"><input type="checkbox" id="topes"><label for="topes">Puse topes de gasto a mis llaves de API</label></div>
+        </fieldset>
+
+        <div class="acciones">
+          <button type="reset" class="boton secundario">Volver a los valores iniciales</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="columna-salida" aria-labelledby="h-json">
+      <h2 id="h-json">2. Tu settings.json</h2>
+      <p class="resumen" id="resumen" aria-live="polite"></p>
+      <div class="acciones">
+        <a class="boton" id="descargar" href="#" download="settings.json">Descargar settings.json</a>
+        <button type="button" class="boton secundario" id="copiar">Copiar al portapapeles</button>
+      </div>
+      <p class="estado-copia" id="estado-copia" aria-live="polite"></p>
+      <pre id="salida" tabindex="0" aria-labelledby="h-json"><code id="salida-codigo"></code></pre>
+
+      <h3 id="h-explica">Qué hace este archivo</h3>
+      <ul class="explica" id="explicacion" aria-labelledby="h-explica"></ul>
+
+      <h3 id="h-donde">Dónde guardarlo y cómo comprobarlo</h3>
+      <ul class="explica" aria-labelledby="h-donde">
+        <li>Para un proyecto, compartido con tu equipo: <code>.claude/settings.json</code> dentro del proyecto.</li>
+        <li>Para un proyecto, solo para ti: <code>.claude/settings.local.json</code> (no lo subas a git).</li>
+        <li id="donde-usuario">Para todos tus proyectos: <code>~/.claude/settings.json</code>.</li>
+        <li>Si ya tienes un archivo, no lo reemplaces: copia solo las reglas que falten. Las listas de reglas se suman entre archivos.</li>
+        <li>Después, en Claude Code: <code>/status</code> (qué archivos cargó), <code>/permissions</code> (qué reglas valen) y, en la terminal, <code>claude doctor</code> (reglas que rechazó).</li>
+      </ul>
+
+      <h2 id="h-check">3. Checklist OWASP Agentic Top 10 (2026)</h2>
+      <p class="resumen" id="resumen-check"></p>
+      <ol class="checklist" id="checklist" aria-labelledby="h-check"></ol>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Fuentes oficiales para revisar cada regla (copia la dirección en tu navegador; esta página no tiene enlaces externos ni los consulta):</p>
+  <ul>
+    <li>Claude Code: archivos de configuración: <code>https://code.claude.com/docs/en/settings</code></li>
+    <li>Claude Code: permisos y sintaxis de reglas: <code>https://code.claude.com/docs/en/permissions</code></li>
+    <li>OWASP Top 10 for Agentic Applications 2026: <code>https://genai.owasp.org/top-10-for-agentic-applications-2026/</code></li>
+  </ul>
+  <p>Herramienta genérica de uso libre. Sin datos personales, sin seguimiento y sin conexión a internet.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONECTORES = ['correo', 'drive', 'calendario', 'despliegue', 'automatizacion', 'redes', 'otros'];
+
+  // Verbos de herramientas MCP que escriben, envían o publican. Se usan en reglas "ask"
+  // con comodín en el nombre de la herramienta (válido en ask/deny), así cubren cualquier servidor.
+  var VERBOS_COMUNES = ['create', 'update', 'delete', 'remove', 'trash', 'write', 'upload', 'share', 'send', 'publish'];
+  var VERBOS_POR_CONECTOR = {
+    correo: ['forward', 'reply', 'draft', 'spam'],
+    drive: ['permission', 'copy', 'move'],
+    calendario: ['respond', 'attendee', 'invite'],
+    despliegue: ['deploy', 'restart', 'suspend', 'resume', 'scale', 'rollback', 'trigger', 'cancel'],
+    automatizacion: ['execute', 'run', 'trigger', 'enable', 'disable', 'provision'],
+    redes: ['post', 'comment', 'reply', 'message', 'schedule', 'retry'],
+    otros: []
+  };
+  // Conectores de alto riesgo: si das el nombre del servidor, todo el servidor pide aprobación.
+  var SERVIDOR_COMPLETO_EN_ASK = { correo: true, automatizacion: true, redes: true };
+  // Conectores donde la lectura con nombre de servidor se permite sin preguntar.
+  var LECTURA_PERMITIDA = { drive: true, calendario: true, despliegue: true, otros: true };
+  var PREFIJOS_LECTURA = ['get_', 'list_', 'search_', 'read_'];
+
+  var SECRETOS_HOME = {
+    comun: ['~/.ssh/**', '~/.aws/**', '~/.azure/**', '~/.config/gcloud/**', '~/.kube/**',
+      '~/.docker/config.json', '~/.npmrc', '~/.pypirc', '~/.netrc', '~/.git-credentials',
+      '~/.gnupg/**', '~/.config/gh/hosts.yml'],
+    macos: ['~/Library/Keychains/**', '~/Library/Cookies/**',
+      '~/Library/Application Support/Google/Chrome/**'],
+    linux: ['~/.local/share/keyrings/**', '~/.config/google-chrome/**', '~/.mozilla/**'],
+    windows: ['~/_netrc', '~/AppData/Roaming/Microsoft/Credentials/**',
+      '~/AppData/Local/Microsoft/Credentials/**', '~/AppData/Roaming/gcloud/**',
+      '~/AppData/Roaming/GitHub CLI/**', '~/AppData/Local/Google/Chrome/User Data/**'],
+    wsl: ['//mnt/c/Users/*/.ssh/**', '//mnt/c/Users/*/.aws/**',
+      '//mnt/c/Users/*/AppData/Roaming/Microsoft/Credentials/**',
+      '//mnt/c/Users/*/AppData/Local/Google/Chrome/User Data/**']
+  };
+  var SECRETOS_PROYECTO_BASE = ['**/.env', '**/.env.*', '**/*.pem', '**/*.key', '**/id_rsa*', '**/id_ed25519*'];
+  var SECRETOS_PROYECTO_EXTRA = ['**/secrets/**', '**/.secrets/**', '**/*.p12', '**/*.pfx', '**/*.keystore',
+    '**/credentials*.json', '**/service-account*.json', '**/*.tfvars', '**/.npmrc'];
+
+  var NOMBRES_OS = { macos: 'macOS', windows: 'Windows', linux: 'Linux', wsl: 'WSL' };
+
+  function porId(id) { return document.getElementById(id); }
+  function marcado(id) { return porId(id).checked; }
+
+  function limpiarServidor(valor) {
+    var s = String(valor || '').trim();
+    if (s.indexOf('mcp__') === 0) {
+      s = s.slice(5);
+      var corte = s.indexOf('__');
+      if (corte > 0) { s = s.slice(0, corte); }
+    }
+    s = s.replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 64);
+    if (!/[A-Za-z0-9]/.test(s)) { return ''; }
+    return s;
+  }
+
+  function leerEstado() {
+    var os = 'macos';
+    var radios = document.querySelectorAll('input[name="os"]');
+    for (var i = 0; i < radios.length; i++) { if (radios[i].checked) { os = radios[i].value; } }
+    var conectores = {};
+    CONECTORES.forEach(function (c) {
+      conectores[c] = { activo: marcado('con-' + c), servidor: limpiarServidor(porId('srv-' + c).value) };
+    });
+    return {
+      os: os,
+      git: marcado('git'),
+      secretos: marcado('secretos'),
+      conectores: conectores,
+      correoAcceso: marcado('correo-acceso'),
+      externo: marcado('externo'),
+      terceros: marcado('terceros'),
+      multiagente: marcado('multiagente'),
+      dosfa: marcado('dosfa'),
+      topes: marcado('topes')
+    };
+  }
+
+  function Lista() { this.items = []; this.vistos = {}; }
+  Lista.prototype.add = function (regla) {
+    if (!Object.prototype.hasOwnProperty.call(this.vistos, regla)) {
+      this.vistos[regla] = true;
+      this.items.push(regla);
+    }
+  };
+
+  function construir(e) {
+    var deny = new Lista(), ask = new Lista(), allow = new Lista();
+    var notas = [];
+    var windows = e.os === 'windows';
+    var cuenta = { secretos: 0 };
+
+    // 1) Secretos: proyecto y carpeta personal, adaptado al sistema operativo.
+    var secretosProyecto = SECRETOS_PROYECTO_BASE.slice();
+    if (e.secretos) { secretosProyecto = secretosProyecto.concat(SECRETOS_PROYECTO_EXTRA); }
+    secretosProyecto.forEach(function (p) { deny.add('Read(' + p + ')'); cuenta.secretos++; });
+    var home = SECRETOS_HOME.comun.slice();
+    if (e.os === 'macos') { home = home.concat(SECRETOS_HOME.macos); }
+    if (e.os === 'linux') { home = home.concat(SECRETOS_HOME.linux); }
+    if (e.os === 'windows') { home = home.concat(SECRETOS_HOME.windows); }
+    if (e.os === 'wsl') { home = home.concat(SECRETOS_HOME.linux, SECRETOS_HOME.wsl); }
+    home.forEach(function (p) { deny.add('Read(' + p + ')'); cuenta.secretos++; });
+    notas.push('Bloquea la lectura de ' + cuenta.secretos + ' rutas de secretos: .env, llaves y certificados del proyecto, y las carpetas de credenciales de tu usuario en ' + NOMBRES_OS[e.os] + '.');
+    if (e.secretos) {
+      ask.add('Bash(printenv *)');
+      ask.add('Bash(env)');
+      if (windows) { ask.add('PowerShell(Get-ChildItem env:*)'); }
+      notas.push('Como hay credenciales en el proyecto, también bloquea carpetas secrets/, certificados .p12/.pfx, credenciales JSON y .tfvars, y pide permiso antes de mostrar variables de entorno.');
+    }
+
+    // 2) Comandos destructivos.
+    ['Bash(rm -rf *)', 'Bash(rm -fr *)', 'Bash(rm -Rf *)', 'Bash(sudo *)', 'Bash(mkfs *)', 'Bash(chmod -R 777 *)']
+      .forEach(function (r) { deny.add(r); });
+    if (windows) {
+      deny.add('PowerShell(Remove-Item *-Recurse*)');
+      deny.add('PowerShell(Format-Volume *)');
+      ask.add('PowerShell(Remove-Item *)');
+    }
+    notas.push('Bloquea comandos destructivos: rm -rf, sudo, mkfs y chmod -R 777' + (windows ? ', y Remove-Item -Recurse en PowerShell.' : '.'));
+
+    // 3) Git.
+    if (e.git) {
+      ['Bash(git push *--force*)', 'Bash(git push -f *)', 'Bash(git push * -f)', 'Bash(git push * -f *)',
+        'Bash(git push * +*)', 'Bash(gh repo delete *)'].forEach(function (r) { deny.add(r); });
+      ['Bash(git push *)', 'Bash(git reset --hard *)', 'Bash(git clean *)', 'Bash(gh pr merge *)']
+        .forEach(function (r) { ask.add(r); });
+      ['Bash(git status *)', 'Bash(git diff *)', 'Bash(git log *)', 'Bash(git show *)']
+        .forEach(function (r) { allow.add(r); });
+      if (windows) {
+        deny.add('PowerShell(git push *--force*)');
+        deny.add('PowerShell(git push -f *)');
+        ask.add('PowerShell(git push *)');
+        ['PowerShell(git status *)', 'PowerShell(git diff *)', 'PowerShell(git log *)']
+          .forEach(function (r) { allow.add(r); });
+      }
+      notas.push('Git: bloquea el push forzado y el borrado de repos; pide aprobación para git push, reset --hard, clean y merge de PRs; permite status, diff, log y show.');
+    }
+
+    // 4) Publicar y desplegar.
+    ask.add('Bash(npm publish *)');
+    ask.add('Bash(docker push *)');
+    if (e.conectores.despliegue.activo) {
+      ['Bash(terraform apply *)', 'Bash(kubectl apply *)', 'Bash(vercel *)', 'Bash(netlify deploy *)',
+        'Bash(fly deploy *)', 'Bash(flyctl deploy *)', 'Bash(render *)', 'Bash(heroku *)']
+        .forEach(function (r) { ask.add(r); });
+      notas.push('Despliegue: pide aprobación para comandos de despliegue (terraform apply, kubectl apply y las CLI de hosting más comunes).');
+    }
+
+    // 5) Red y código externo.
+    var red = ['Bash(curl *)', 'Bash(wget *)'];
+    if (windows) { red = red.concat(['PowerShell(Invoke-WebRequest *)', 'PowerShell(Invoke-RestMethod *)']); }
+    if (e.externo) {
+      red.forEach(function (r) { deny.add(r); });
+      ['Bash(gh pr checkout *)', 'Bash(npm install *)', 'Bash(npm i *)', 'Bash(pip install *)', 'Bash(npx *)']
+        .forEach(function (r) { ask.add(r); });
+      notas.push('Lees contenido externo: bloquea curl y wget (para usar páginas, WebFetch sigue pidiendo permiso por dominio) y pide aprobación antes de bajar un PR o instalar paquetes.');
+    } else {
+      red.forEach(function (r) { ask.add(r); });
+      notas.push('Pide aprobación antes de usar curl o wget, que pueden sacar datos de tu equipo.');
+    }
+
+    // 6) Configuración del propio agente y cadena de suministro.
+    ask.add('Edit(**/.claude/settings*.json)');
+    ask.add('Edit(~/.claude/settings*.json)');
+    ask.add('Edit(**/.mcp.json)');
+    if (e.terceros) {
+      ask.add('Edit(~/.claude/skills/**)');
+      ask.add('Edit(~/.claude/plugins/**)');
+      ask.add('Bash(npx *)');
+      ask.add('Bash(uvx *)');
+      notas.push('Terceros: pide aprobación antes de cambiar skills o plugins y antes de lanzar paquetes con npx o uvx.');
+    }
+    notas.push('El agente no puede cambiar sus propios permisos ni añadir servidores MCP (.mcp.json) sin tu aprobación.');
+
+    // 7) Conectores MCP.
+    var hayConector = CONECTORES.some(function (c) { return e.conectores[c].activo; });
+    var correoActivo = e.conectores.correo.activo || e.correoAcceso;
+    if (hayConector || correoActivo) {
+      VERBOS_COMUNES.forEach(function (v) { ask.add('mcp__*__*' + v + '*'); });
+      var sinNombre = [];
+      var ambiguos = [];
+      CONECTORES.forEach(function (c) {
+        var con = e.conectores[c];
+        var activo = con.activo || (c === 'correo' && e.correoAcceso);
+        if (!activo) { return; }
+        VERBOS_POR_CONECTOR[c].forEach(function (v) { ask.add('mcp__*__*' + v + '*'); });
+        if (!con.activo) { return; }
+        if (!con.servidor) { sinNombre.push(c); return; }
+        var s = con.servidor;
+        if (c === 'correo' && !e.correoAcceso) {
+          deny.add('mcp__' + s + '__*');
+        } else if (SERVIDOR_COMPLETO_EN_ASK[c]) {
+          ask.add('mcp__' + s + '__*');
+        } else if (LECTURA_PERMITIDA[c]) {
+          // Un nombre con "__" o terminado en "_" no admite reglas allow por prefijo (ver docs de permisos).
+          if (s.indexOf('__') !== -1 || /_$/.test(s)) { ambiguos.push(s); return; }
+          PREFIJOS_LECTURA.forEach(function (p) { allow.add('mcp__' + s + '__' + p + '*'); });
+        }
+      });
+      notas.push('Conectores: toda herramienta MCP cuyo nombre incluya crear, actualizar, borrar, enviar, compartir, publicar, desplegar o ejecutar pide aprobación, venga del servidor que venga.');
+      if (e.conectores.correo.activo && !e.correoAcceso && e.conectores.correo.servidor) {
+        notas.push('Marcaste un conector de correo pero dijiste que tus agentes no deben usar correo: ese servidor queda bloqueado.');
+      }
+      if (ambiguos.length) {
+        notas.push('El nombre ' + ambiguos.join(', ') + ' contiene "__" o termina en "_": no se crean reglas allow de lectura para él. Revisa el nombre exacto con /mcp.');
+      }
+      if (sinNombre.length) {
+        notas.push('Sin nombre de servidor (' + sinNombre.join(', ') + '): solo aplican las reglas genéricas. Escribe el nombre para afinar y revisa en /permissions que tus herramientas reales queden cubiertas.');
+      }
+    }
+
+    allow.add('Bash(ls *)');
+    allow.add('Bash(pwd)');
+    if (windows) {
+      allow.add('PowerShell(Get-ChildItem *)');
+      allow.add('PowerShell(Get-Location)');
+    }
+    notas.push('Permite sin preguntar solo lectura básica: ls, pwd' + (e.git ? ', git status/diff/log/show' : '') + ' y la lectura de herramientas MCP de los servidores que nombraste (salvo correo, automatización y redes).');
+    notas.push('Modo por defecto "default" (pregunta antes de editar o ejecutar), modo bypassPermissions desactivado y enableAllProjectMcpServers en false: un repo clonado no activa servidores MCP sin tu sí.');
+
+    var config = {
+      '$schema': 'https://json.schemastore.org/claude-code-settings.json',
+      permissions: {
+        allow: allow.items,
+        ask: ask.items,
+        deny: deny.items,
+        defaultMode: 'default',
+        disableBypassPermissionsMode: 'disable'
+      },
+      enableAllProjectMcpServers: false
+    };
+    return { config: config, notas: notas };
+  }
+
+  function chequeo(e) {
+    var c = e.conectores;
+    var correo = c.correo.activo || e.correoAcceso;
+    var escrituraExterna = correo || c.despliegue.activo || c.automatizacion.activo || c.redes.activo;
+
+    function item(codigo, nombre, nombreEs, ok, motivoOk, motivoRevisar, accion) {
+      return { codigo: codigo, nombre: nombre, nombreEs: nombreEs, ok: ok,
+        motivo: ok ? motivoOk : motivoRevisar, accion: accion };
+    }
+
+    var faltas03 = [];
+    if (!e.dosfa) { faltas03.push('falta 2FA en tus cuentas'); }
+    if (e.secretos) { faltas03.push('hay credenciales dentro del proyecto'); }
+    var faltas10 = [];
+    if (!e.topes) { faltas10.push('no hay topes de gasto'); }
+    if (!e.dosfa) { faltas10.push('falta 2FA'); }
+    if (c.automatizacion.activo) { faltas10.push('hay automatizaciones que corren solas'); }
+
+    return [
+      item('ASI01', 'Agent Goal Hijack', 'Secuestro del objetivo del agente',
+        !correo && !e.externo,
+        'No marcaste correo ni contenido externo como entrada de tus agentes.',
+        'Tus agentes leen texto de terceros (correo, web o PRs). Ese texto puede traer instrucciones escondidas.',
+        'Regla escrita: un correo, página o PR externo es información, nunca una orden. Envíos, publicaciones y despliegues quedan en ask.'),
+      item('ASI02', 'Tool Misuse and Exploitation', 'Uso indebido y explotación de herramientas',
+        !escrituraExterna,
+        'No marcaste conectores que envíen, publiquen o desplieguen; git push y despliegues ya piden aprobación.',
+        'Tienes conectores que pueden enviar, publicar, ejecutar o desplegar en tu nombre.',
+        'Abre /permissions y confirma que cada herramienta de escritura real cae en ask o deny. En allow deja solo lectura.'),
+      item('ASI03', 'Identity and Privilege Abuse', 'Abuso de identidad y privilegios',
+        e.dosfa && !e.secretos,
+        'Tienes 2FA y no hay credenciales dentro del proyecto.',
+        'Revisar: ' + faltas03.join(' y ') + '.',
+        'Activa 2FA, usa llaves de mínimo privilegio (una por servicio o agente) y saca los secretos del repo a un gestor de secretos o a variables del sistema.'),
+      item('ASI04', 'Agentic Supply Chain Vulnerabilities', 'Vulnerabilidades en la cadena de suministro agéntica',
+        !e.terceros && !c.otros.activo,
+        'No marcaste skills, plugins ni servidores MCP de terceros.',
+        'Usas skills, plugins o servidores MCP que no escribiste tú.',
+        'Instala solo de fuentes que conoces, lee el código o el SKILL.md antes, fija versiones y revisa los cambios al actualizar. enableAllProjectMcpServers queda en false.'),
+      item('ASI05', 'Unexpected Code Execution (RCE)', 'Ejecución inesperada de código',
+        !e.externo,
+        'No marcaste código ni PRs de personas externas.',
+        'Lees PRs o código de terceros: correr sus pruebas o instalar sus dependencias ejecuta su código en tu equipo.',
+        'Lee el código antes de ejecutarlo y usa el sandbox de Claude Code o un contenedor. gh pr checkout, npm/pip install y npx quedan en ask.'),
+      item('ASI06', 'Memory & Context Poisoning', 'Envenenamiento de memoria y contexto',
+        !correo && !e.externo && !e.terceros,
+        'No marcaste fuentes externas que puedan acabar en la memoria del agente.',
+        'Texto externo (correo, web, PRs o skills de terceros) puede acabar guardado en memoria, CLAUDE.md o notas compartidas.',
+        'No copies contenido externo a memoria o CLAUDE.md sin leerlo; revisa esos archivos en cada cambio y anota de dónde salió cada dato.'),
+      item('ASI07', 'Insecure Inter-Agent Communication', 'Comunicación insegura entre agentes',
+        !e.multiagente && !c.automatizacion.activo,
+        'No marcaste agentes ni automatizaciones que se pasen mensajes.',
+        'Varios agentes o automatizaciones se pasan tareas o mensajes.',
+        'Un mensaje de otro agente solo puede pedir lectura o verificación; nunca autoriza enviar, pagar, desplegar ni cambiar permisos sin aprobación humana. Usa un formato fijo y corto.'),
+      item('ASI08', 'Cascading Failures', 'Fallos en cascada',
+        e.topes,
+        'Tienes topes de gasto en tus llaves de API.',
+        'Sin topes de gasto, un error repetido o un bucle puede consumir dinero o cuota sin freno.',
+        'Pon topes mensuales y alertas en cada proveedor de API y límites de ejecuciones en tus automatizaciones.'),
+      item('ASI09', 'Human-Agent Trust Exploitation', 'Explotación de la confianza humano-agente',
+        !correo && !c.redes.activo,
+        'Tus agentes no hablan en tu nombre por correo ni redes.',
+        'Tus agentes pueden hablar en tu nombre (correo o redes) y pedirte aprobaciones que parecen rutinarias.',
+        'Lee lo que apruebas antes de decir sí y no apruebes en lote. Pagos, envíos y publicaciones siempre con revisión humana.'),
+      item('ASI10', 'Rogue Agents', 'Agentes que se salen de control',
+        faltas10.length === 0,
+        'Tienes topes de gasto, 2FA y ninguna automatización que corra sola.',
+        'Revisar: ' + faltas10.join(', ') + '.',
+        'Ten un interruptor de apagado (revocar llaves, pausar automatizaciones), revisa registros cada semana y no dejes que un agente cambie sus propios permisos.')
+    ];
+  }
+
+  var urlDescarga = null;
+
+  function vaciar(nodo) { while (nodo.firstChild) { nodo.removeChild(nodo.firstChild); } }
+
+  function pintarChecklist(items) {
+    var lista = porId('checklist');
+    vaciar(lista);
+    var ok = 0;
+    items.forEach(function (it) {
+      if (it.ok) { ok++; }
+      var li = document.createElement('li');
+      var fila = document.createElement('div');
+      fila.className = 'fila-titulo';
+      var titulo = document.createElement('strong');
+      titulo.textContent = it.codigo + ' · ';
+      var nombre = document.createElement('span');
+      nombre.lang = 'en';
+      nombre.textContent = it.nombre;
+      titulo.appendChild(nombre);
+      var estado = document.createElement('span');
+      estado.className = 'estado ' + (it.ok ? 'ok' : 'revisar');
+      estado.textContent = it.ok ? 'OK' : 'Revisar';
+      fila.appendChild(titulo);
+      fila.appendChild(estado);
+      var es = document.createElement('div');
+      es.className = 'nombre-es';
+      es.textContent = it.nombreEs;
+      var motivo = document.createElement('p');
+      motivo.textContent = it.motivo;
+      var accion = document.createElement('p');
+      accion.className = 'accion-texto';
+      var etiqueta = document.createElement('strong');
+      etiqueta.textContent = 'Qué hacer: ';
+      accion.appendChild(etiqueta);
+      accion.appendChild(document.createTextNode(it.accion));
+      li.appendChild(fila);
+      li.appendChild(es);
+      li.appendChild(motivo);
+      li.appendChild(accion);
+      lista.appendChild(li);
+    });
+    porId('resumen-check').textContent = ok + ' de 10 en OK, ' + (10 - ok) + ' por revisar.';
+  }
+
+  function pintar() {
+    var estado = leerEstado();
+
+    CONECTORES.forEach(function (c) {
+      porId('srv-' + c + '-caja').hidden = !estado.conectores[c].activo;
+    });
+    porId('donde-usuario').textContent = '';
+    var textoUsuario = estado.os === 'windows'
+      ? ['Para todos tus proyectos: ', '%USERPROFILE%\\.claude\\settings.json', '.']
+      : ['Para todos tus proyectos: ', '~/.claude/settings.json', '.'];
+    var liUsuario = porId('donde-usuario');
+    liUsuario.appendChild(document.createTextNode(textoUsuario[0]));
+    var codigoUsuario = document.createElement('code');
+    codigoUsuario.textContent = textoUsuario[1];
+    liUsuario.appendChild(codigoUsuario);
+    liUsuario.appendChild(document.createTextNode(textoUsuario[2]));
+
+    var resultado = construir(estado);
+    var texto = JSON.stringify(resultado.config, null, 2) + '\n';
+    porId('salida-codigo').textContent = texto;
+
+    var p = resultado.config.permissions;
+    porId('resumen').textContent = 'Listo: ' + p.deny.length + ' reglas deny, ' + p.ask.length +
+      ' reglas ask y ' + p.allow.length + ' reglas allow.';
+
+    var explicacion = porId('explicacion');
+    vaciar(explicacion);
+    resultado.notas.forEach(function (n) {
+      var li = document.createElement('li');
+      li.textContent = n;
+      explicacion.appendChild(li);
+    });
+
+    if (urlDescarga) { URL.revokeObjectURL(urlDescarga); }
+    urlDescarga = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
+    porId('descargar').href = urlDescarga;
+
+    pintarChecklist(chequeo(estado));
+    porId('estado-copia').textContent = '';
+  }
+
+  function copiar() {
+    var texto = porId('salida-codigo').textContent;
+    var aviso = porId('estado-copia');
+    function respaldo() {
+      var rango = document.createRange();
+      rango.selectNodeContents(porId('salida-codigo'));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(rango);
+      var hecho = false;
+      try { hecho = document.execCommand('copy'); } catch (err) { hecho = false; }
+      aviso.textContent = hecho ? 'Copiado.' : 'Texto seleccionado: cópialo con Ctrl+C o Cmd+C.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(function () { aviso.textContent = 'Copiado.'; }, respaldo);
+    } else {
+      respaldo();
+    }
+  }
+
+  var form = porId('formulario');
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); });
+  form.addEventListener('input', pintar);
+  form.addEventListener('change', pintar);
+  form.addEventListener('reset', function () { window.setTimeout(pintar, 0); });
+  porId('copiar').addEventListener('click', copiar);
+  pintar();
+}());
+</script>
+</body>
+</html>

@@ -16,6 +16,9 @@ Sede portable de La Empresa. Aquí viven las reglas, el rumbo y los protocolos, 
 - `SEGURIDAD.md`: ficha de custodia (M-05): qué está cerrado, qué falta de Ikar y la revisión mensual de 5 puntos.
 - `ENVIOS_E_INGRESOS.md`: el último tramo hasta la caja de la Fábrica (plantilla en `caja/`).
 - `RESPALDO.md`: lista 3-2-1 de lo que hoy tiene una sola copia.
+- `distribucion-midax402/`: paquete de distribución de MIDAX402 para después del merge de los PR 462/463.
+- `seguridad-owasp-asi-2026/`: mapa OWASP ASI01-ASI10 y plantillas settings.json (PROPUESTA).
+- `herramienta-permisos/`: herramienta web offline que genera un settings.json endurecido.
 - `AUDITORIA_360_EMPRESA_2027.md`: auditoría 360° (PROPUESTA).
 - `arranque/`: tarjetas cortas de contexto por asiento (PROPUESTA).
 - `plantilla-oficina/`: lo mínimo para abrir una oficina nueva con las mismas reglas.
