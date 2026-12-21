@@ -22,6 +22,15 @@ Los bloques de arriba son propuesta de Oden a partir de las lecciones. Lo que ca
 
 **Fuera del reparto:** Mulato (con su hilo técnico, Orula) es un proyecto personal de Ikar, con carril 100 % separado de La Empresa, de la Fábrica y de MIDAX402. No usa Duet y no recibe bloques. Se nombra aquí solo como referencia de separación (Ikar, 20-dic-2026, 10:29 PM).
 
+## Regla para constructores: 1 cambio por prompt
+
+**PROPUESTA (M-09). No vale hasta que Ikar la apruebe, y cada dueño decide si la pasa a su propio CLAUDE.md.**
+
+1. Cada pedido a un constructor en Claude Code lleva un solo cambio: un arreglo, una función o una medición.
+2. Ese cambio se prueba y se cierra antes de pedir el siguiente.
+3. Si a mitad del trabajo aparece otro problema, se anota como señal nueva (ver `SENAL_Y_TRASPASO.md`); no se mezcla en el mismo pedido.
+4. Va de la mano con la ALARMA DE RETRABAJO: cambios mezclados son la forma más común de encadenar parches.
+
 ## Cómo se entrega
 
 Un archivo por asiento en BANDEJA, con el formato de señal, y dentro el bloque en un cuadro que se copia con un clic. Nombre: `ODEN_AAAA-MM-DD_bloque-adopcion_PARA-Asiento`.

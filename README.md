@@ -12,6 +12,7 @@ Sede portable de La Empresa. Aquí viven las reglas, el rumbo y los protocolos, 
 - `LECCIONES.md`: lecciones compartidas entre todos los asientos.
 - `ADOPCION.md`: qué bloque recibe cada asiento y cómo, sin interrumpir a nadie.
 - `MEJORAS.md`: la cola viva de mejoras, espejo de la pestaña MEJORAS del tablero.
+- `MEMORIA.md`: propuesta de tres cubetas de memoria (hechos, bitácora, lecciones).
 - `plantilla-oficina/`: lo mínimo para abrir una oficina nueva con las mismas reglas.
 
 ## Qué NO entra aquí, nunca
