@@ -28,3 +28,19 @@ No relee la bitácora entera ni los mapas de otros pisos, salvo que la tarea lo 
 - Un hecho no se copia en dos lugares. Se enlaza por su nombre.
 - Una sola nota por corte en BANDEJA (Ikar, 21-dic-2026): 7:00 AM y 7:00 PM.
 - Sin secretos en ningún lado.
+
+## HECHOS VIGENTES (corte 21-dic-2026, 12:13 AM Chicago, dato de Ikar)
+
+Lo que es verdad hoy. Si algo ya vive en otro archivo, aquí solo va el enlace.
+
+| Hecho | Fuente |
+| --- | --- |
+| Prioridad absoluta: circuitos de ingreso hasta que entre caja real. | `POLITICA.md` §0 |
+| 01_FABRICA tiene 2 frentes activos: CORE (@lacyron.clips) y GTA 6 (@mac.playing). | Ikar, 21-dic 12:13 AM |
+| Campañas: una campaña puede llevar varios videos. Mandar el mismo video o post a dos campañas distintas está PROHIBIDO. | Ikar, 21-dic 12:13 AM |
+| Costo real de una corrida de 15 min con juez visual: unos $0.27. | Ikar, 21-dic 12:13 AM |
+| Tope de gasto de API: $40. No se reabre. | Ikar, 19-dic |
+| Tope de 3 mejoras activas (lista o en curso) por piso. | `MEJORAS.md` |
+| 1 cambio por prompt para constructores. | `ADOPCION.md` |
+| Estado del día: carpeta 00_MAPAS_MAESTROS en Drive (tablero y mapas). Es la única referencia de estado. | Drive |
+| BANDEJA es la única bitácora. | Esta página |
