@@ -14,7 +14,7 @@ M-01 a M-06 las pasó Ikar, ya filtradas con Ben 10 el 20-dic. M-07 a M-14 se co
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | M-01 | Correr prueba de V2 sobre tramo de 15 min de ArthurTV | BEN10 campanas-dos-frentes | Lazlow/Proteo | Más ingresos/vistas | V2 en GTA: 0 probados -> 1 tramo validado | $0 | lista | Al cerrar tanda actual en 01_FABRICA. Acotada a la prueba de 15 min en ArthurTV (Ikar, 21-dic 12:07 AM). Solo suma la regla de audio unido de M-07. |
 | M-02 | Bucle aprendizaje (nota juez vs vistas reales) + set dorado de 5 a 10 clips fijos | Dan Martell + Nate Herk #2 | Lazlow/Proteo | Más ingresos/vistas | Correlación nota/vistas (caso nota 9 = 205) -> set fijo de evaluación | $0 | lista | Al cerrar M-01. Absorbe M-07 (guía de estilo), M-08, M-11 y M-13 (Ikar, 21-dic). |
-| M-03 | Formato corto de señal y convertir fallos repetidos en chequeos en código | BettaTech | Lazlow/Proteo | Menos costo/errores | Fallos en texto CLAUDE.md -> validaciones automáticas en script | $0 | triaje | En espera por el tope de 3 activas en la Fábrica (propuesta de Oden; decide Ikar). Absorbe M-09. La regla de 1 cambio por prompt ya está fijada en la-empresa-hq. |
+| M-03 | Formato corto de señal y convertir fallos repetidos en chequeos en código | BettaTech | Lazlow/Proteo | Menos costo/errores | Fallos en texto CLAUDE.md -> validaciones automáticas en script | $0 | triaje | En espera por el tope de 3 activas en la Fábrica (Ikar, 21-dic 12:11 AM). Vuelve cuando se cierre M-01, M-02 o M-15. Absorbe M-09. La regla de 1 cambio por prompt ya está fijada en la-empresa-hq. |
 | M-04 | Regla determinista para cambios en render.yaml (evitar doble deploy) y cierre PR #452 | BettaTech + Auditoría | Igor (MIDAX402) | Menos costo/errores | 2 deploys por commit de render.yaml -> 1 o bloqueo explícito | $0 | triaje | Revisar tras auditoría 7 AM |
 | M-05 | Cerrar seguridad y poda de Duet (2FA Zapier + token muerto, 2FA Anthropic, GitHub, Duet) | Auditoría #1 | Oden + Ikar | Menos costo/errores | Ítems NO CONSTA -> cerrados | $0 | en curso | Tarea duplicada del barrido eliminada (21-dic). Quedan de Ikar: doble factor de Zapier y token muerto de GitHub, doble factor de Anthropic, instalaciones de GitHub. |
 | M-06 | Evaluar modo música GTA 6 (después de ritmo diario) y servicio futuro de auditoría de agentes IA | BEN10 + Nate Herk #2 | Futuro | Más ingresos | Sin fecha; solo tras caja/ritmo real en ambos frentes | Por definir | descartada | Por hoy; queda en radar. Revisar tras 2 semanas de publicación diaria |
@@ -48,7 +48,7 @@ M-01 a M-06 las pasó Ikar, ya filtradas con Ben 10 el 20-dic. M-07 a M-14 se co
 
 | Qué | Por qué espera | Qué lo destraba |
 | --- | --- | --- |
-| M-03 | Tope de 3 en la Fábrica: M-01, M-02 y M-15 están en lista. Propuesta de Oden. | Que Ikar confirme cuál cede, o que se cierre una de las tres. |
+| M-03 | Tope de 3 en la Fábrica: M-01, M-02 y M-15 están en lista. Confirmado por Ikar, 21-dic 12:11 AM. | Que se cierre una de las tres. |
 | M-01, M-02, M-15 | La Fábrica tiene una tanda abierta. | Que Lazlow cierre su tanda actual. |
 | M-09 en cada piso | No se pisan las reglas de asientos activos. | Cada dueño la integra en su CLAUDE.md al cerrar su tanda, avisando. |
 | M-04, M-12 | MIDAX402 tiene una tanda abierta. | Auditoría de las 7:00 AM, barrido del lunes y cambio de la compuerta de firma. |
