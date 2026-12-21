@@ -1,6 +1,6 @@
 # SEGURIDAD: ficha de custodia (M-05)
 
-**Custodio: Oden. Corte 21-dic-2026, 12:30 AM (Chicago).**
+**Custodio: Oden. Corte 21-dic-2026, 12:16 AM (Chicago).**
 Aquí van solo nombres y estados. Nunca valores de llaves, tokens ni contraseñas.
 
 ## Cerrado (COMPROBADO)
