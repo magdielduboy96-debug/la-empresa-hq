@@ -44,3 +44,5 @@ Lo que es verdad hoy. Si algo ya vive en otro archivo, aquí solo va el enlace.
 | 1 cambio por prompt para constructores. | `ADOPCION.md` |
 | Estado del día: carpeta 00_MAPAS_MAESTROS en Drive (tablero y mapas). Es la única referencia de estado. | Drive |
 | BANDEJA es la única bitácora. | Esta página |
+| CONGELADAS reglas, formatos y radares nuevos hasta el primer pago real. Excepción: seguridad en rojo. | Ikar, 21-dic 12:55 AM |
+| El último tramo hasta la caja se mide en `ENVIOS_E_INGRESOS.md`. | Ikar, 21-dic 12:55 AM |
