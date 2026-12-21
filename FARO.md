@@ -30,7 +30,7 @@ El nivel de hoy, lo que falta y lo que toca viven en la pestaña **TORRE** de TA
 
 ## 4. Etapas de la sede
 
-- **Etapa 1 (hoy):** este repositorio de texto y la pestaña TORRE. Costo: 0 USD.
+- **Etapa 1 (hecha, 20-dic-2026):** este repositorio de texto y la pestaña TORRE. Costo: 0 USD.
 - **Etapa 2 (VPS propio):** es infraestructura, y ninguna infraestructura sustituye ingresos. No se abre por gusto. Se abre solo si se cumple al menos uno de los criterios de abajo, COMPROBADO, y con el sí de Ikar.
 
 ### Criterios para pasar a la Etapa 2

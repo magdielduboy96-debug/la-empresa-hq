@@ -17,10 +17,10 @@ Cómo se aplica: antes de abrir un hilo, una rutina, una herramienta o un gasto,
 | Ikar | Dueño. Decide y firma. Nada se publica, se paga, se despliega ni se envía sin su clic. | |
 | Oden | Piso de arriba: cuentas, permisos, llaves (solo nombre y estado), rutinas, conectores y mapas maestros. Consolida avances para el tablero. | Código y decisiones técnicas de la Fábrica y de MIDAX402. |
 | Oden Duet | Mira afuera: correos, alertas y vencimientos. Pasa partes a Oden. | Los mapas maestros. |
-| Ben 10 | Auditor. Cortes de 6:00 AM y 6:00 PM (Chicago). | |
+| Ben 10 | Auditor. Cortes de 7:00 AM y 7:00 PM (Chicago). | |
 | Lazlow (manos: Proteo) | La Fábrica (Estudio). | MIDAX402 y los mapas de La Empresa. |
 | Robin (manos: Igor) | MIDAX402. | La Fábrica y los mapas de La Empresa. |
-| Lina | Higiene local de la PC, solo lectura. | |
+| Lina | Higiene local de la PC, solo lectura. Permisos: NO CONSTA. | |
 
 ## 2. Reglas fijas
 
@@ -30,7 +30,7 @@ Cómo se aplica: antes de abrir un hilo, una rutina, una herramienta o un gasto,
 4. **ALARMA DE RETRABAJO.** Si un flujo encadena 2 o más parches seguidos sin resultado limpio, se levanta la alarma, se frena y se ataca la causa. No hay tercer parche.
 5. **Fuente de verdad única.** Google Drive. Los mapas de `00_MAPAS_MAESTROS` se editan encima, sin copias v2. A los mapas solo entran hechos COMPROBADO que llegaron por BANDEJA o por palabra de Ikar.
 6. **BANDEJA.** Solo recados fechados entre asientos. Nombre: `ASIENTO_AAAA-MM-DD_tema_PARA-Destino`.
-7. **Cierre.** Al cerrar cada bloque importante, nota corta en BANDEJA para Ben 10, sin secretos.
+7. **Cierre.** Una sola nota corta por corte en BANDEJA para Ben 10 (antes de las 7:00 AM y de las 7:00 PM), sin secretos.
 8. **Recados.** Lo que va de un asiento a otro se entrega en un bloque que se copia con un clic.
 9. **Lenguaje.** Español simple. Preguntas concretas, sin jerga.
 

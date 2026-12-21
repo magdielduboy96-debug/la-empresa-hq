@@ -6,8 +6,8 @@ Flujo oficial, fijado por Ikar el 20-dic-2026. Es el modelo que se replica idén
 
 1. **Oden Duet mira afuera:** correos, alertas y vencimientos. Cuando hay novedades, escribe un parte corto directo a Oden.
 2. **Oden recibe el parte** y mantiene al día TABLERO_MAESTRO_EMPRESA y MAPA_MAESTRO_LA_EMPRESA. **Solo Oden actualiza los mapas.** Duet no toca el tablero.
-3. **Al cerrar cada bloque importante,** Oden deja una nota corta en BANDEJA con el nombre `ODEN_AAAA-MM-DD_tema_PARA-Ben10`, antes de las 6:00 AM o de las 6:00 PM.
-4. **Ben 10 audita** en sus cortes de 6:00 AM y 6:00 PM (Chicago).
+3. **Una sola nota por corte:** Oden deja una nota corta en BANDEJA con el nombre `ODEN_AAAA-MM-DD_tema_PARA-Ben10`, antes de las 7:00 AM y de las 7:00 PM.
+4. **Ben 10 audita** en sus cortes de 7:00 AM y 7:00 PM (Chicago).
 
 ## 2. Formato PARTE DUET
 
