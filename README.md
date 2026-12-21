@@ -14,6 +14,7 @@ Sede portable de La Empresa. Aquí viven las reglas, el rumbo y los protocolos, 
 - `MEJORAS.md`: la cola viva de mejoras, espejo de la pestaña MEJORAS del tablero.
 - `MEMORIA.md`: dónde se guarda cada cosa (hechos y lecciones aquí; la bitácora es BANDEJA) y los HECHOS VIGENTES.
 - `SEGURIDAD.md`: ficha de custodia (M-05): qué está cerrado, qué falta de Ikar y la revisión mensual de 5 puntos.
+- `AUDITORIA_360_EMPRESA_2027.md`: auditoría 360° (PROPUESTA).
 - `arranque/`: tarjetas cortas de contexto por asiento (PROPUESTA).
 - `plantilla-oficina/`: lo mínimo para abrir una oficina nueva con las mismas reglas.
 
