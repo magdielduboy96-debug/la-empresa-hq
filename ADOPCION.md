@@ -24,7 +24,7 @@ Los bloques de arriba son propuesta de Oden a partir de las lecciones. Lo que ca
 
 ## Regla para constructores: 1 cambio por prompt
 
-**PROPUESTA (M-09). No vale hasta que Ikar la apruebe, y cada dueño decide si la pasa a su propio CLAUDE.md.**
+**ESTÁNDAR para constructores, aprobado por Ikar (M-09), 21-dic-2026, 12:07 AM.** No se pisa a ningún asiento activo: cada dueño la integra en su propio CLAUDE.md al cerrar su tanda actual, y avisa por BANDEJA cuando lo hizo.
 
 1. Cada pedido a un constructor en Claude Code lleva un solo cambio: un arreglo, una función o una medición.
 2. Ese cambio se prueba y se cierra antes de pedir el siguiente.
