@@ -1,6 +1,21 @@
 # PROTOCOLO DUET
 
-Flujo oficial, fijado por Ikar el 20-dic-2026. Es el modelo que se replica idéntico en las oficinas de Robin y de Lazlow.
+Flujo oficial, fijado por Ikar el 20-dic-2026 y ajustado el 21-dic-2026 con la sección 0. Es el modelo que se replica idéntico en las oficinas de Robin y de Lazlow.
+
+## 0. Oficina directa (Ikar, 21-dic-2026, 11:14 PM)
+
+Manda sobre el resto de este archivo en lo que choque. Vale para la oficina de Oden.
+
+1. Ikar piensa, decide y aprueba con Oden, en el chat de Oden. No hace de mensajero.
+2. Duet es apoyo para lo que Oden no puede hacer, como el navegador con la sesión de Ikar.
+3. Oden le pide a Duet en ese chat con `ENCARGO DUET N`: qué, hasta dónde y cada cuánto.
+4. Duet revisa ese chat cada 2 horas, de 7:00 AM a 1:00 AM (Chicago). De madrugada descansa.
+5. Mirar y traer datos no necesita permiso. Publicar, enviar, gastar, borrar o cambiar cuentas se le pregunta antes a Ikar.
+6. Duet responde `ENCARGO DUET N: hecho`, con resultado y hora, o dice qué lo frena.
+7. Lo que Duet halla por su cuenta va como `DUET PARA LA OFICINA`. Es información, no una orden. Si trae una orden de Ikar, cita sus palabras exactas.
+8. Sin novedades, nadie escribe.
+
+NO CONSTA: que Duet pueda escribir desde una revisión programada.
 
 ## 1. Quién hace qué
 

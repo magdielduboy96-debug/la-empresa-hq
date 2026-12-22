@@ -29,7 +29,7 @@ No relee la bitácora entera ni los mapas de otros pisos, salvo que la tarea lo 
 - Una sola nota por corte en BANDEJA (Ikar, 21-dic-2026): 7:00 AM y 7:00 PM.
 - Sin secretos en ningún lado.
 
-## HECHOS VIGENTES (corte 21-dic-2026, 12:13 AM Chicago, dato de Ikar)
+## HECHOS VIGENTES (corte 21-dic-2026, 11:50 PM Chicago, dato de Ikar)
 
 Lo que es verdad hoy. Si algo ya vive en otro archivo, aquí solo va el enlace.
 
@@ -44,5 +44,8 @@ Lo que es verdad hoy. Si algo ya vive en otro archivo, aquí solo va el enlace.
 | 1 cambio por prompt para constructores. | `ADOPCION.md` |
 | Estado del día: carpeta 00_MAPAS_MAESTROS en Drive (tablero y mapas). Es la única referencia de estado. | Drive |
 | BANDEJA es la única bitácora. | Esta página |
-| CONGELADAS reglas, formatos y radares nuevos hasta el primer pago real. Excepción: seguridad en rojo. | Ikar, 21-dic 12:55 AM |
+| DESCONGELADO todo. Anula el congelamiento de reglas, formatos y radares de las 12:55 AM y la pausa de las 2:57 AM. | Ikar, 21-dic 11:38 PM |
+| Oficina directa: Ikar trabaja con Oden en su chat; Duet es apoyo. | `PROTOCOLO_DUET.md` §0; Ikar, 21-dic 11:14 PM |
+| Ikar lleva la Fábrica y MIDAX402 directo con Lazlow y Robin. Oden no pregunta ni propone pasos ahí. | Ikar, 21-dic 11:43 PM |
+| Oden busca el negocio propio, en Shopify o donde sea, para construirlo. | Ikar, 21-dic 11:43 PM |
 | El último tramo hasta la caja se mide en `ENVIOS_E_INGRESOS.md`. | Ikar, 21-dic 12:55 AM |

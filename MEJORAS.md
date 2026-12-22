@@ -1,6 +1,6 @@
 # MEJORAS: la cola viva
 
-Espejo de la pestaña **MEJORAS** de TABLERO_MAESTRO_EMPRESA (carpeta `00_MAPAS_MAESTROS`). Si los dos difieren, manda la pestaña y se corrige este archivo. Corte: 21-dic-2026, 12:12 AM (Chicago).
+Espejo de la pestaña **MEJORAS** de TABLERO_MAESTRO_EMPRESA (carpeta `00_MAPAS_MAESTROS`). Si los dos difieren, manda la pestaña y se corrige este archivo. Corte: 21-dic-2026, 11:50 PM (Chicago); desde las 12:12 AM solo cambió M-05.
 
 Es la cola para cada video o idea nueva: entra aquí, pasa el filtro de triaje de `SENAL_Y_TRASPASO.md` y recién entonces se mueve.
 
@@ -16,7 +16,7 @@ M-01 a M-06 las pasó Ikar, ya filtradas con Ben 10 el 20-dic. M-07 a M-14 se co
 | M-02 | Bucle aprendizaje (nota juez vs vistas reales) + set dorado de 5 a 10 clips fijos | Dan Martell + Nate Herk #2 | Lazlow/Proteo | Más ingresos/vistas | Correlación nota/vistas (caso nota 9 = 205) -> set fijo de evaluación | $0 | lista | Al cerrar M-01. Absorbe M-07 (guía de estilo), M-08, M-11 y M-13 (Ikar, 21-dic). |
 | M-03 | Formato corto de señal y convertir fallos repetidos en chequeos en código | BettaTech | Lazlow/Proteo | Menos costo/errores | Fallos en texto CLAUDE.md -> validaciones automáticas en script | $0 | triaje | En espera por el tope de 3 activas en la Fábrica (Ikar, 21-dic 12:11 AM). Vuelve cuando se cierre M-01, M-02 o M-15. Absorbe M-09. La regla de 1 cambio por prompt ya está fijada en la-empresa-hq. |
 | M-04 | Regla determinista para cambios en render.yaml (evitar doble deploy) y cierre PR #452 | BettaTech + Auditoría | Igor (MIDAX402) | Menos costo/errores | 2 deploys por commit de render.yaml -> 1 o bloqueo explícito | $0 | triaje | Revisar tras auditoría 7 AM |
-| M-05 | Cerrar seguridad y poda de Duet (2FA Zapier + token muerto, 2FA Anthropic, GitHub, Duet) | Auditoría #1 | Oden + Ikar | Menos costo/errores | Ítems NO CONSTA -> cerrados | $0 | en curso | Tarea duplicada del barrido eliminada (21-dic). Quedan de Ikar: doble factor de Zapier y token muerto de GitHub, doble factor de Anthropic, instalaciones de GitHub. |
+| M-05 | Cerrar seguridad y poda de Duet (2FA Zapier + token muerto, 2FA Anthropic, GitHub, Duet) | Auditoría #1 | Oden + Ikar | Menos costo/errores | Ítems NO CONSTA -> cerrados | $0 | en curso | La parte de Oden está hecha: tarea duplicada del barrido eliminada (21-dic) y lista de conectores por bloquear escrita en la-empresa-hq. Quedan de Ikar: doble factor de Zapier y token muerto de GitHub, doble factor de Anthropic, instalaciones de GitHub, y aplicar la lista de conectores. |
 | M-06 | Evaluar modo música GTA 6 (después de ritmo diario) y servicio futuro de auditoría de agentes IA | BEN10 + Nate Herk #2 | Futuro | Más ingresos | Sin fecha; solo tras caja/ritmo real en ambos frentes | Por definir | descartada | Por hoy; queda en radar. Revisar tras 2 semanas de publicación diaria |
 | M-07 | Guía de estilo fija + hoja de referencia de canal y audio unido antes de marcas de tiempo (Latitud Estudio) | Mari Fuentes (KGtDKN6vbVY) | Lazlow/Proteo | Más ingresos/vistas | 0 guías fijas / sin chequeo de audio único -> 1 guía + regla de pista de audio unida | $0 | triaje | Fusionada: la guía de estilo va dentro de M-02; la regla de audio unido, dentro de M-01. |
 | M-08 | Bucle de feedback explicando el "por qué" + panel de jueces de audiencia + pasada "más simple y mejor" | Greg Isenberg & Kenshi Arasaki (oYPrhYiPaMY) | Lazlow/Proteo | Más ingresos/vistas | Notas sin justificación comparada -> rúbrica iterada con por qué y panel sobre set M-02 | $0 | triaje | Fusionada en M-02. |
@@ -52,7 +52,7 @@ M-01 a M-06 las pasó Ikar, ya filtradas con Ben 10 el 20-dic. M-07 a M-14 se co
 | M-01, M-02, M-15 | La Fábrica tiene una tanda abierta. | Que Lazlow cierre su tanda actual. |
 | M-09 en cada piso | No se pisan las reglas de asientos activos. | Cada dueño la integra en su CLAUDE.md al cerrar su tanda, avisando. |
 | M-04, M-12 | MIDAX402 tiene una tanda abierta. | Auditoría de las 7:00 AM, barrido del lunes y cambio de la compuerta de firma. |
-| M-05 | Pasos que solo puede hacer Ikar. | Doble factor de Zapier y token muerto de GitHub; doble factor de Anthropic; instalaciones de GitHub. |
+| M-05 | Pasos que solo puede hacer Ikar. | Doble factor de Zapier y token muerto de GitHub; doble factor de Anthropic; instalaciones de GitHub; aplicar la lista de conectores. |
 | M-14 | Va después de M-01, por partes. | Cierre de M-01 y auditoría de seguridad del repositorio externo. |
 
 ## Cómo se agrega una entrada
