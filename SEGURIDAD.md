@@ -33,8 +33,9 @@ Aquí van solo nombres y estados. Nunca valores de llaves, tokens ni contraseña
 - 2FA de TikTok y de la otra cuenta de Google.
 - Tokens personales de GitHub.
 - Zaps clásicos de Zapier.
-- Permisos de Lina en la PC.
+- Permisos de Lina en la PC. Figura como solo lectura, pero sus notas del 21-dic dicen que borró 24 carpetas de trabajo limpias. Quién lo autorizó: NO CONSTA.
 - Desglose del 13 % de cuota que consume Duet.
+- Rondas programadas de Duet: la lista de tareas de la cuenta muestra 0 encendidas (Oden, 21-dic 11:45 PM) y las rondas no aparecen ahí.
 
 ## Freno técnico: herramientas a bloquear en claude.ai
 
